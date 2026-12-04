@@ -31,10 +31,19 @@ body{
   background:#fff;
   margin-top:20px;
   padding:10mm;
+  position:relative;
   box-sizing:border-box;
   border:4px double #000;
 }
-
+  
+.left-overlay-logo{
+  position:absolute;
+  top:90px;      /* উপরে কতটা নামবে */
+  left:150px;     /* বাম দিক থেকে দূরত্ব */
+  width:120px;   /* logo size */
+  opacity:0.9;  /* watermark effect */
+  z-index:0;     /* নিচে থাকবে */
+}
 /* Column control */
 table col:nth-child(4){
   width:1%;
@@ -129,6 +138,7 @@ td{
 <input id="name" placeholder="Name"><br><br>
 <input id="sex" placeholder="Sex"><br><br>
 <input id="dob" placeholder="DOB"><br><br>
+<input id="dobWords" placeholder="DOB In Words"><br><br>
 <input id="place" placeholder="Birth Place"><br><br>
 
 <input id="mother" placeholder="Mother Name"><br><br>
@@ -145,14 +155,20 @@ td{
 
 <input id="remarkInput" placeholder="Remark"><br><br>
 <input id="authorityInput" placeholder="Authority"><br><br>
+<input id="updateTime" placeholder="Updated Time"><br><br>
 
 <button onclick="updateAll()">Update</button>
 <button onclick="downloadPDF()">PDF</button>
 <button onclick="printPage()">Print</button>
 </div>
+  
+  
+
+
 
 <div class="page-border">
 <div class="container">
+  <img src="dhupguri1.png" class="left-overlay-logo">
 <table>
 <colgroup>
   <col style="width:10%;">  <!-- 1 -->
@@ -175,7 +191,7 @@ td{
 GOVERNMENT OF WEST BENGAL<br>
 GOVERNMENT OF WEST BENGAL COLONY<br><br>
 
-SUB DIVISIONAL HOSPITAL MATHABHANGA<br><br>
+RURAL HOSPITAL DHUPGURI<br><br>
 
 <span class="big" style="font-size:14px;color:green;">জম্ম শংসাপত্র<br>Birth Certificate</span>
 </td>
@@ -194,27 +210,29 @@ SUB DIVISIONAL HOSPITAL MATHABHANGA<br><br>
 <!-- Row 3 -->
 <tr>
 <td colspan="7" class="left" style="font-size:9px;">
-এই মর্মে জ্ঞাতকরা যাইতেছে যে নিম্নবর্ণিত বিবরণী মূল জম্ম নথি হইতে লওয়া হইয়াছে, উক্ত নথি পশ্চিম বঙ্গ রাজ্যের, কোচবিহার জেলার, মাথাভাঙ্গা ব্লক এর জম্ম নিবন্ধে লিপিবদ্ধ আছে। <br>
-THIS IS TO CERTIFICATE THE FOLLOWING INFORMATION HAS BEEN TAKEN FROM THE ORGINAL RECORD OF BIRTH WHICH IS THE REGISTER FOR SUB DIVISIONAL 
-  HOSPITAL MATHABHANGA OF TASHIL/BLOCK MATHABHANGA OF DISTRICT COOCHBEHAR OF STATE/UNION TERRITORY WEST BENGAL, INDIA 2000.
+এই মর্মে জ্ঞাতকরা যাইতেছে যে নিম্নবর্ণিত বিবরণী মূল জম্ম নথি হইতে লওয়া হইয়াছে, উক্ত নথি পশ্চিম বঙ্গ রাজ্যের, জলপাইগুড়ি জেলার, ধূপগুড়ি ব্লক এর জম্ম নিবন্ধে লিপিবদ্ধ আছে। <br>
+THIS IS TO CERTIFICATE THE FOLLOWING INFORMATION HAS BEEN TAKEN FROM THE ORGINAL RECORD OF BIRTH WHICH IS THE REGISTER FOR RURAL 
+  HOSPITAL DHUPGURI OF TASHIL/BLOCK DHUPGURI OF DISTRICT JALPAIGURI OF STATE/UNION TERRITORY WEST BENGAL, INDIA 2000.
 </td>
 </tr>
 
 <!-- Row 4 -->
-<td colspan="3" class="left" id="nameField">নাম / NAME : ASHOK SARKAR</td>
+<tr>
+<td colspan="3" class="left" id="nameField">নাম / NAME : ANKRIT SARKAR</td>
 <td></td>
-<td colspan="3" class="left" id="sexField">লিঙ্গ / SEX : Male
+<td colspan="3" class="left" id="sexField">লিঙ্গ / SEX : MALE
 </td>
+</tr>
 
 <!-- Row 5 -->
 <tr>
 <td colspan="3" class="left" id="dobField">
 জন্মতারিখ / DATE OF BIRTH : <br> 01/02/2002<br>
-ONE- JANUARY- TWO THOUSAND AND TWO
+  <span id="dobWordsField">ONE- JANUARY- TWO THOUSAND AND TWO</span>
 </td>
 <td></td>
 <td colspan="3" class="left" id="placeField">
-জন্মস্থান / PLACE OF BIRTH : <br> SUB DIVISIONAL HOSPITAL MATHABHANGA
+জন্মস্থান / PLACE OF BIRTH : <br> RURAL HOSPITAL DHUPGURI
 </td>
 </tr>
 
@@ -252,7 +270,7 @@ KALIRHAT, DHUPGURI, JALPAIGURI, WEST BENGAL, 735210
 </td>
 <td></td>
 <td colspan="3" class="left" id="regDate">
-নিবন্ধীকরণ তারিখ / REGISTRATION DATE : <br> 02/03/2025
+নিবন্ধীকরণ তারিখ REGISTRATION DATE : <br> 02/03/2025
 </td>
 </tr>
 
@@ -266,14 +284,14 @@ KALIRHAT, DHUPGURI, JALPAIGURI, WEST BENGAL, 735210
 <!-- Row 11 -->
 <tr>
 <td></td><td></td><td></td><td></td>
-  
+
 <td colspan="3" rowspan="2" class="overlay-box center bold">
 
-<img src="birth_4.2.png" class="overlay-logo" style="width:230px; height:110px;">
+<img src="dhupguri.png" class="overlay-logo" style="width:230px; height:110px;">
 
 নিবন্ধীকরণ (জম্ম ও মৃত্যু)<br><br>
 SUB REGISTER (DEATH & BIRTH)<br><br><br>
-SUB DIVISIONAL HOSPITAL MATHABHANGA
+RURAL HOSPITAL DHUPGURI
 
 </td>
 </tr>
@@ -281,7 +299,8 @@ SUB DIVISIONAL HOSPITAL MATHABHANGA
 <!-- Row 12 -->
 <tr>
 <td colspan="3" class="left">
-<br><br><br><br>UPDATED ON : <br>09:03:2025 12:16:24
+<br><br><br><br>UPDATED ON : <br>
+  <span id="updateTimeField">09:03:2025 12:16:24</span>
 </td>
 <td></td>
 </tr>
@@ -335,9 +354,6 @@ SUB DIVISIONAL HOSPITAL MATHABHANGA
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-
 <script>
 
 // 🔐 TOKEN
@@ -355,6 +371,7 @@ function updateAll(){
 let name = val("name");
 let sex = val("sex");
 let dob = val("dob");
+let dobWords = val("dobWords");
 let place = val("place");
 
 let mother = val("mother");
@@ -371,12 +388,13 @@ let regdate = val("regdate");
 
 let remark = val("remarkInput");
 let auth = val("authorityInput");
+let updatedTime = val("updateTime");
 
 // UI UPDATE
 set("nameField", "নাম / NAME : " + name);
 set("sexField", "লিঙ্গ / SEX : " + sex);
 
-set("dobField", "জন্মতারিখ / DATE OF BIRTH : <br>" + dob);
+set("dobField", "জন্মতারিখ / DATE OF BIRTH : <br>" + dob + "<br><span id=\"dobWordsField\">" + dobWords + "</span>");
 set("placeField", "জন্মস্থান / PLACE OF BIRTH : <br>" + place);
 
 set("motherField", "মাতার নাম / NAME OF MOTHER : <br>" + mother);
@@ -393,6 +411,7 @@ set("regDate", "নিবন্ধীকরণ তারিখ / REGISTRATION DA
 
 set("remark", "REMARK : " + remark);
 set("authority", "প্রদানকারী কর্তৃপক্ষ / ISSUING AUTHORITY : " + auth);
+set("updateTimeField", updatedTime);
 
 // 🔳 DATA PACK
 let raw = [name,dob,sex,mother,father,a1,a2].join("|");
@@ -401,7 +420,7 @@ let raw = [name,dob,sex,mother,father,a1,a2].join("|");
 let token = generateToken(raw);
 
 // ✅ 🔥 তোমার GitHub URL
-let baseURL = "https://ashokdpgk-wq.github.io/Amal_Roy-1.gitHub.io/birth_Dhupguri.html";
+let baseURL = "https://ashokdpgk-wq.github.io/birth.GitHub.io/birth_2.html";
 
 // 🔗 FINAL LINK
 let url = baseURL + "?data=" + encodeURIComponent(raw) + "&token=" + token;
@@ -438,7 +457,7 @@ if(data){
 // ✅ AUTO FILL
 if(data){
 
-let arr = decodeURIComponent(data).split("|");
+let arr = data.split("|");
 
 set("nameField", "নাম / NAME : " + arr[0]);
 set("dobField", "জন্মতারিখ : <br>" + arr[1]);
