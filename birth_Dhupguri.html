@@ -31,19 +31,10 @@ body{
   background:#fff;
   margin-top:20px;
   padding:10mm;
-  position:relative;
   box-sizing:border-box;
   border:4px double #000;
 }
-  
-.left-overlay-logo{
-  position:absolute;
-  top:90px;      /* উপরে কতটা নামবে */
-  left:150px;     /* বাম দিক থেকে দূরত্ব */
-  width:120px;   /* logo size */
-  opacity:0.9;  /* watermark effect */
-  z-index:0;     /* নিচে থাকবে */
-}
+
 /* Column control */
 table col:nth-child(4){
   width:1%;
@@ -125,7 +116,7 @@ td{
 
 <body>
   <!-- FORM -->
-<div style="position:fixed; 
+<div id="formBox" style="position:fixed; 
   top:10px;
   left:10px; 
   background:#fff;
@@ -138,7 +129,6 @@ td{
 <input id="name" placeholder="Name"><br><br>
 <input id="sex" placeholder="Sex"><br><br>
 <input id="dob" placeholder="DOB"><br><br>
-<input id="dobWords" placeholder="DOB In Words"><br><br>
 <input id="place" placeholder="Birth Place"><br><br>
 
 <input id="mother" placeholder="Mother Name"><br><br>
@@ -155,20 +145,14 @@ td{
 
 <input id="remarkInput" placeholder="Remark"><br><br>
 <input id="authorityInput" placeholder="Authority"><br><br>
-<input id="updateTime" placeholder="Updated Time"><br><br>
 
 <button onclick="updateAll()">Update</button>
 <button onclick="downloadPDF()">PDF</button>
 <button onclick="printPage()">Print</button>
 </div>
-  
-  
-
-
 
 <div class="page-border">
 <div class="container">
-  <img src="dhupguri1.png" class="left-overlay-logo">
 <table>
 <colgroup>
   <col style="width:10%;">  <!-- 1 -->
@@ -191,7 +175,7 @@ td{
 GOVERNMENT OF WEST BENGAL<br>
 GOVERNMENT OF WEST BENGAL COLONY<br><br>
 
-RURAL HOSPITAL DHUPGURI<br><br>
+SUB DIVISIONAL HOSPITAL MATHABHANGA<br><br>
 
 <span class="big" style="font-size:14px;color:green;">জম্ম শংসাপত্র<br>Birth Certificate</span>
 </td>
@@ -210,27 +194,27 @@ RURAL HOSPITAL DHUPGURI<br><br>
 <!-- Row 3 -->
 <tr>
 <td colspan="7" class="left" style="font-size:9px;">
-এই মর্মে জ্ঞাতকরা যাইতেছে যে নিম্নবর্ণিত বিবরণী মূল জম্ম নথি হইতে লওয়া হইয়াছে, উক্ত নথি পশ্চিম বঙ্গ রাজ্যের, জলপাইগুড়ি জেলার, ধূপগুড়ি ব্লক এর জম্ম নিবন্ধে লিপিবদ্ধ আছে। <br>
-THIS IS TO CERTIFICATE THE FOLLOWING INFORMATION HAS BEEN TAKEN FROM THE ORGINAL RECORD OF BIRTH WHICH IS THE REGISTER FOR RURAL 
-  HOSPITAL DHUPGURI OF TASHIL/BLOCK DHUPGURI OF DISTRICT JALPAIGURI OF STATE/UNION TERRITORY WEST BENGAL, INDIA 2000.
+এই মর্মে জ্ঞাতকরা যাইতেছে যে নিম্নবর্ণিত বিবরণী মূল জম্ম নথি হইতে লওয়া হইয়াছে, উক্ত নথি পশ্চিম বঙ্গ রাজ্যের, কোচবিহার জেলার, মাথাভাঙ্গা ব্লক এর জম্ম নিবন্ধে লিপিবদ্ধ আছে। <br>
+THIS IS TO CERTIFICATE THE FOLLOWING INFORMATION HAS BEEN TAKEN FROM THE ORGINAL RECORD OF BIRTH WHICH IS THE REGISTER FOR SUB DIVISIONAL 
+  HOSPITAL MATHABHANGA OF TASHIL/BLOCK MATHABHANGA OF DISTRICT COOCHBEHAR OF STATE/UNION TERRITORY WEST BENGAL, INDIA 2000.
 </td>
 </tr>
 
 <!-- Row 4 -->
-<td colspan="3" class="left" id="nameField">নাম / NAME : ANKRIT SARKAR</td>
+<td colspan="3" class="left" id="nameField">নাম / NAME : ASHOK SARKAR</td>
 <td></td>
-<td colspan="3" class="left" id="sexField">লিঙ্গ / SEX : MALE
+<td colspan="3" class="left" id="sexField">লিঙ্গ / SEX : Male
 </td>
 
 <!-- Row 5 -->
 <tr>
 <td colspan="3" class="left" id="dobField">
 জন্মতারিখ / DATE OF BIRTH : <br> 01/02/2002<br>
-  <span id="dobWordsField">ONE- JANUARY- TWO THOUSAND AND TWO</span>
+ONE- JANUARY- TWO THOUSAND AND TWO
 </td>
 <td></td>
 <td colspan="3" class="left" id="placeField">
-জন্মস্থান / PLACE OF BIRTH : <br> RURAL HOSPITAL DHUPGURI
+জন্মস্থান / PLACE OF BIRTH : <br> SUB DIVISIONAL HOSPITAL MATHABHANGA
 </td>
 </tr>
 
@@ -268,7 +252,7 @@ KALIRHAT, DHUPGURI, JALPAIGURI, WEST BENGAL, 735210
 </td>
 <td></td>
 <td colspan="3" class="left" id="regDate">
-নিবন্ধীকরণ তারিখ REGISTRATION DATE : <br> 02/03/2025
+নিবন্ধীকরণ তারিখ / REGISTRATION DATE : <br> 02/03/2025
 </td>
 </tr>
 
@@ -282,14 +266,14 @@ KALIRHAT, DHUPGURI, JALPAIGURI, WEST BENGAL, 735210
 <!-- Row 11 -->
 <tr>
 <td></td><td></td><td></td><td></td>
-
+  
 <td colspan="3" rowspan="2" class="overlay-box center bold">
 
-<img src="dhupguri.png" class="overlay-logo" style="width:230px; height:110px;">
+<img src="birth_4.2.png" class="overlay-logo" style="width:230px; height:110px;">
 
 নিবন্ধীকরণ (জম্ম ও মৃত্যু)<br><br>
 SUB REGISTER (DEATH & BIRTH)<br><br><br>
-RURAL HOSPITAL DHUPGURI
+SUB DIVISIONAL HOSPITAL MATHABHANGA
 
 </td>
 </tr>
@@ -297,8 +281,7 @@ RURAL HOSPITAL DHUPGURI
 <!-- Row 12 -->
 <tr>
 <td colspan="3" class="left">
-<br><br><br><br>UPDATED ON : <br>
-  <span id="updateTimeField">09:03:2025 12:16:24</span>
+<br><br><br><br>UPDATED ON : <br>09:03:2025 12:16:24
 </td>
 <td></td>
 </tr>
@@ -352,85 +335,133 @@ RURAL HOSPITAL DHUPGURI
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
 <script>
 
+// 🔐 TOKEN
+function generateToken(data){
+  return btoa(data).substring(0,25);
+}
+
+// helpers
+function set(id,val){document.getElementById(id).innerHTML=val;}
+function val(id){return document.getElementById(id).value;}
+
+// ✅ UPDATE FUNCTION
 function updateAll(){
 
-let name = nameInput("name");
-let sex = nameInput("sex");
-let dob = nameInput("dob");
-let place = nameInput("place");
+let name = val("name");
+let sex = val("sex");
+let dob = val("dob");
+let place = val("place");
 
-let mother = nameInput("mother");
-let father = nameInput("father");
+let mother = val("mother");
+let father = val("father");
 
-let mA = nameInput("motherA");
-let fA = nameInput("fatherA");
+let mA = val("motherA");
+let fA = val("fatherA");
 
-let a1 = nameInput("addr1");
-let a2 = nameInput("addr2");
+let a1 = val("addr1");
+let a2 = val("addr2");
 
-let regno = nameInput("regno");
-let regdate = nameInput("regdate");
+let regno = val("regno");
+let regdate = val("regdate");
 
-let remark = nameInput("remarkInput");
-let auth = nameInput("authorityInput");
-  
-  let dobWords = nameInput("dobWords");
-let updateTime = nameInput("updateTime");
+let remark = val("remarkInput");
+let auth = val("authorityInput");
 
-// Update Fields
+// UI UPDATE
 set("nameField", "নাম / NAME : " + name);
-set("sexField", "লিঙ্গ / Sex : " + sex);
+set("sexField", "লিঙ্গ / SEX : " + sex);
 
-set("dobField","জন্মতারিখ / DATE OF BIRTH : <br>" +
-dob +
-"<br><span id='dobWordsField'>" +dobWords +"</span>");
-set("placeField", "জন্মস্থান / BIRTH PLACE : <br>" + place);
+set("dobField", "জন্মতারিখ / DATE OF BIRTH : <br>" + dob);
+set("placeField", "জন্মস্থান / PLACE OF BIRTH : <br>" + place);
 
-set("motherField", "মাতার নাম : <br>" + mother);
-set("fatherField", "পিতার নাম : <br>" + father);
+set("motherField", "মাতার নাম / NAME OF MOTHER : <br>" + mother);
+set("fatherField", "পিতার নাম / NAME OG FATHER : <br>" + father);
 
-set("motherAadhaar", "MOTHER'S AADHAAR NO : <br>" + mA);
-set("fatherAadhaar", "FATHER'S AADHAAR NO : <br>" + fA);
+set("motherAadhaar", "আধার সংখ্যা / MOTHER'S AADHAAR NO : <br>" + mA);
+set("fatherAadhaar", "আধার সংখ্যা / FATHER AADHAAR : <br>" + fA);
 
-set("address1", "ADDRESS OF PARENTS:<br>" + a1);
-set("address2", "PERMANENT ADDRESS:<br>" + a2);
+set("address1", "শিশুর জম্মের সময় পিতা - মাতার ঠিকানা / ADDRESS OF PARENTS AT THE TIME OF BIRTH OF CHILD :<br>" + a1);
+set("address2", "পিতা - মাতার স্থায়ী / PERMANENT ADDRESS OF PARENTS :<br>" + a2);
 
-set("regNo", "REGISTRATION NO :<br>" + regno);
-set("regDate", "REGISTRATION DATE :<br>" + regdate);
+set("regNo", "নিবন্ধীকরণ নং / REGISTRATION NUMBER :<br>" + regno);
+set("regDate", "নিবন্ধীকরণ তারিখ / REGISTRATION DATE :<br>" + regdate);
 
 set("remark", "REMARK : " + remark);
-set("authority", "ISSUING AUTHORITY : " + auth);
-  set("updateTimeField", updateTime);
- 
+set("authority", "প্রদানকারী কর্তৃপক্ষ / ISSUING AUTHORITY : " + auth);
 
-// 🔳 QR + Barcode Sync
-let data = name + "-" + dob + "-" + regno;
+// 🔳 DATA PACK
+let raw = [name,dob,sex,mother,father,a1,a2].join("|");
 
+// 🔐 TOKEN
+let token = generateToken(raw);
+
+// ✅ 🔥 তোমার GitHub URL
+let baseURL = "https://ashokdpgk-wq.github.io/Amal_Roy-1.gitHub.io/birth_Dhupguri.html";
+
+// 🔗 FINAL LINK
+let url = baseURL + "?data=" + encodeURIComponent(raw) + "&token=" + token;
+
+// ✅ QR
 document.querySelector(".qr img").src =
-"https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=" + encodeURIComponent(data);
+"https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" + encodeURIComponent(url);
+
+// ✅ BARCODE FIX
+let bdata =
+"NAME:"+name+
+";DOB:"+dob+
+";SEX:"+sex+
+";MOTHER:"+mother+
+";FATHER:"+father;
 
 document.querySelector("img[src*='barcode']").src =
-"https://barcode.tec-it.com/barcode.ashx?data=" + encodeURIComponent(data);
+"https://barcode.tec-it.com/barcode.ashx?data=" + encodeURIComponent(bdata) + "&code=Code128";
 
 }
 
-function set(id, val){
-document.getElementById(id).innerHTML = val;
+window.onload = function(){
+
+let params = new URLSearchParams(window.location.search);
+let data = params.get("data");
+
+// ✅ যদি QR scan করা হয়
+if(data){
+  document.getElementById("formBox").style.display = "none";
+}else{
+  updateAll(); // 🔥 QR generate হবে
 }
 
-function nameInput(id){
-return document.getElementById(id).value;
+// ✅ AUTO FILL
+if(data){
+
+let arr = decodeURIComponent(data).split("|");
+
+set("nameField", "নাম / NAME : " + arr[0]);
+set("dobField", "জন্মতারিখ : <br>" + arr[1]);
+set("sexField", "লিঙ্গ : " + arr[2]);
+set("motherField", "মাতার নাম : <br>" + arr[3]);
+set("fatherField", "পিতার নাম : <br>" + arr[4]);
+set("address1", "ঠিকানা :<br>" + arr[5]);
+set("address2", "স্থায়ী ঠিকানা :<br>" + arr[6]);
+
 }
 
+}
+
+// PDF
 function downloadPDF(){
 html2pdf().from(document.querySelector(".container")).save();
 }
-  
+
+// PRINT
 function printPage(){
-  window.print();
+window.print();
 }
+
 </script>
 </body>
 </html>
