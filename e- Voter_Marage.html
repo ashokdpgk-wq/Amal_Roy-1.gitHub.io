@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -316,25 +315,26 @@ box-shadow:none;
 <br><br>
 <input type="file" onchange="loadPhoto(event)">
 <button onclick="printPage()">Print</button>
-
+  
+  <button onclick="exportData()">Export Data</button>
+<button onclick="document.getElementById('importFile').click()">
+Import Data
+</button>
+<input type="file" id="importFile"
+accept=".json,application/json"
+style="display:none"
+onchange="importData(event)">
 </div>
 
 <!-- PRINT AREA -->
 <div id="printArea">
-  
   <div class="header">
-
 <div class="titleBn">ভারতের নির্বাচন কমিশন</div>
 <div class="titleEn">ELECTION COMMISSION OF INDIA</div>
-
 <div class="headerLine"></div>
-
 </div>
-  
   <div class="topSection">
-
 <div class="row">
-
 <!-- FRONT -->
 <div class="card front">
 <div class="epic" id="epic"></div>
@@ -532,6 +532,173 @@ return;
 printCount++;
 localStorage.setItem("printCount",printCount);
 window.print();
+}
+  
+/* ================= EXPORT IMPORT SYSTEM ================= */
+
+let savedPhotoData = "";
+
+/* PHOTO LOAD */
+function loadPhoto(e){
+
+const file=e.target.files[0];
+
+if(!file) return;
+
+const reader=new FileReader();
+
+reader.onload=function(){
+
+savedPhotoData=reader.result;
+
+photoFront.src=savedPhotoData;
+photoSmall.src=savedPhotoData;
+
+};
+
+reader.readAsDataURL(file);
+
+}
+
+
+/* EXPORT DATA */
+
+function exportData(){
+
+const inputs=document.querySelectorAll(
+'.form input:not([type="file"]), .form textarea'
+);
+
+let formData={};
+
+inputs.forEach(input=>{
+
+const match=input.getAttribute("oninput");
+
+if(match){
+
+const result=match.match(/setVal\('([^']+)'/);
+
+if(result){
+
+formData[result[1]]=input.value;
+
+}
+
+}
+
+});
+
+const data={
+
+formData:formData,
+
+photo:savedPhotoData,
+
+exportDate:new Date().toLocaleString()
+
+};
+
+const blob=new Blob(
+[JSON.stringify(data,null,2)],
+{type:"application/json"}
+);
+
+const url=URL.createObjectURL(blob);
+
+const a=document.createElement("a");
+
+a.href=url;
+a.download="EPIC_Data.json";
+
+a.click();
+
+URL.revokeObjectURL(url);
+
+}
+
+
+/* IMPORT DATA */
+
+function importData(event){
+
+const file=event.target.files[0];
+
+if(!file) return;
+
+const reader=new FileReader();
+
+reader.onload=function(e){
+
+try{
+
+const data=JSON.parse(e.target.result);
+
+/* RESTORE FORM DATA */
+
+const inputs=document.querySelectorAll(
+'.form input:not([type="file"]), .form textarea'
+);
+
+inputs.forEach(input=>{
+
+const match=input.getAttribute("oninput");
+
+if(match){
+
+const result=match.match(/setVal\('([^']+)'/);
+
+if(result){
+
+const key=result[1];
+
+if(data.formData &&
+Object.prototype.hasOwnProperty.call(data.formData,key)){
+
+input.value=data.formData[key];
+
+setVal(key,input.value);
+
+}
+
+}
+
+}
+
+});
+
+
+/* RESTORE PHOTO */
+
+if(data.photo){
+
+savedPhotoData=data.photo;
+
+photoFront.src=data.photo;
+photoSmall.src=data.photo;
+
+}
+
+/* UPDATE QR */
+
+updateQR();
+
+alert("Data Imported Successfully!");
+
+}
+
+catch(error){
+
+alert("Invalid JSON File!");
+
+}
+
+};
+
+reader.readAsText(file);
+
+event.target.value="";
+
 }
 </script>
 
