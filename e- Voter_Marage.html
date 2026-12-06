@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -483,23 +482,30 @@ askPassword();
 setTimeout(updateQR,300);
 }
 
+
 function setVal(id,val){
-if(id=="address"||id=="Elec-1"){
-document.getElementById(id).innerHTML=val.replace(/\n/g,"<br>");
-}else{
-document.getElementById(id).innerText=val;
+    const element = document.getElementById(id);
+    // Display element না থাকলেও Import বন্ধ হবে না
+    if(element){
+        if(id=="address" || id=="Elec-1"){
+            element.innerHTML = String(val).replace(/\n/g,"<br>");
+        }else{
+            element.innerText = val;
+        }
+    }
+    // EPIC number update
+    if(id=="epic"){
+        document.getElementById("epic-2").innerText=val;
+        document.getElementById("epic3").innerText=val;
+    }
+    // Update QR
+    setTimeout(updateQR,100);
 }
 
-if(id=="epic"){
-document.getElementById("epic-2").innerText=val;
-document.getElementById("epic3").innerText=val;
-}
 
-setTimeout(updateQR,100);
-}
+
 
 function updateQR(){
-
 let data = `
 EPIC No: ${document.getElementById("epic").innerText}
 Name: ${document.getElementById("nameEn").innerText}
@@ -536,170 +542,281 @@ window.print();
   
 /* ================= EXPORT IMPORT SYSTEM ================= */
 
+/* =========================================
+   SECURE BACKUP EXPORT / IMPORT SYSTEM
+========================================= */
+
 let savedPhotoData = "";
 
 /* PHOTO LOAD */
-function loadPhoto(e){
 
-const file=e.target.files[0];
+function loadPhoto(event){
 
-if(!file) return;
+    const file = event.target.files[0];
 
-const reader=new FileReader();
+    if(!file) return;
 
-reader.onload=function(){
+    if(!file.type.startsWith("image/")){
+        alert("Please select a valid image!");
+        return;
+    }
 
-savedPhotoData=reader.result;
+    const reader = new FileReader();
 
-photoFront.src=savedPhotoData;
-photoSmall.src=savedPhotoData;
+    reader.onload = function(){
 
-};
+        savedPhotoData = reader.result;
 
-reader.readAsDataURL(file);
+        document.getElementById("photoFront").src = savedPhotoData;
+        document.getElementById("photoSmall").src = savedPhotoData;
 
+    };
+
+    reader.onerror = function(){
+        alert("Photo loading failed!");
+    };
+
+    reader.readAsDataURL(file);
 }
 
 
-/* EXPORT DATA */
+/* EXPORT ALL DATA */
 
 function exportData(){
 
-const inputs=document.querySelectorAll(
-'.form input:not([type="file"]), .form textarea'
-);
+    try{
 
-let formData={};
+        const formData = {};
 
-inputs.forEach(input=>{
+        const inputs = document.querySelectorAll(
+            ".form input[oninput], .form textarea[oninput]"
+        );
 
-const match=input.getAttribute("oninput");
+        inputs.forEach(input=>{
 
-if(match){
+            const match = input.getAttribute("oninput").match(
+                /setVal\(\s*['"]([^'"]+)['"]/
+            );
 
-const result=match.match(/setVal\('([^']+)'/);
+            if(match){
 
-if(result){
+                const key = match[1];
 
-formData[result[1]]=input.value;
+                formData[key] = input.value;
+
+            }
+
+        });
+
+
+        /* PHOTO DATA */
+
+        const backupData = {
+
+            backupVersion: "2.0",
+
+            application: "EPIC Secure System",
+
+            exportDate: new Date().toISOString(),
+
+            formData: formData,
+
+            photo: savedPhotoData || ""
+
+        };
+
+
+        /* CREATE JSON FILE */
+
+        const json = JSON.stringify(
+            backupData,
+            null,
+            2
+        );
+
+        const blob = new Blob(
+            [json],
+            {type:"application/json;charset=utf-8"}
+        );
+
+        const url = URL.createObjectURL(blob);
+
+        const a = document.createElement("a");
+
+        a.href = url;
+
+        a.download = "EPIC_Backup.json";
+
+        document.body.appendChild(a);
+
+        a.click();
+
+        document.body.removeChild(a);
+
+        /* DELAY REVOKE */
+
+        setTimeout(()=>{
+
+            URL.revokeObjectURL(url);
+
+        },2000);
+
+        alert("Backup Successfully Downloaded!");
+
+    }
+
+    catch(error){
+
+        console.error(error);
+
+        alert("Backup Export Failed!");
+
+    }
 
 }
 
-}
-
-});
-
-const data={
-
-formData:formData,
-
-photo:savedPhotoData,
-
-exportDate:new Date().toLocaleString()
-
-};
-
-const blob=new Blob(
-[JSON.stringify(data,null,2)],
-{type:"application/json"}
-);
-
-const url=URL.createObjectURL(blob);
-
-const a=document.createElement("a");
-
-a.href=url;
-a.download="EPIC_Data.json";
-
-a.click();
-
-URL.revokeObjectURL(url);
-
-}
 
 
-/* IMPORT DATA */
+/* =========================================
+   FIXED SECURE IMPORT SYSTEM
+========================================= */
 
 function importData(event){
 
-const file=event.target.files[0];
+    const file = event.target.files[0];
 
-if(!file) return;
+    if(!file) return;
 
-const reader=new FileReader();
+    const reader = new FileReader();
 
-reader.onload=function(e){
+    reader.onload = function(e){
 
-try{
+        try{
 
-const data=JSON.parse(e.target.result);
+            // STEP 1: READ JSON
+            const data = JSON.parse(e.target.result);
 
-/* RESTORE FORM DATA */
+            // STEP 2: VALIDATE BACKUP
+            if(
+                !data ||
+                typeof data !== "object" ||
+                !data.formData ||
+                typeof data.formData !== "object" ||
+                Array.isArray(data.formData)
+            ){
+                throw new Error("Invalid Backup Structure");
+            }
 
-const inputs=document.querySelectorAll(
-'.form input:not([type="file"]), .form textarea'
-);
+            // STEP 3: VALIDATE PHOTO SEPARATELY
+            let photo = "";
 
-inputs.forEach(input=>{
+            if(
+                typeof data.photo === "string" &&
+                data.photo.startsWith("data:image/")
+            ){
+                photo = data.photo;
+            }
 
-const match=input.getAttribute("oninput");
+            // STEP 4: RESTORE FORM DATA
+            const inputs = document.querySelectorAll(
+                ".form input[oninput], .form textarea[oninput]"
+            );
 
-if(match){
+            inputs.forEach(input=>{
 
-const result=match.match(/setVal\('([^']+)'/);
+                const handler = input.getAttribute("oninput");
 
-if(result){
+                const match = handler && handler.match(
+                    /setVal\(\s*['"]([^'"]+)['"]/
+                );
 
-const key=result[1];
+                if(match){
 
-if(data.formData &&
-Object.prototype.hasOwnProperty.call(data.formData,key)){
+                    const key = match[1];
 
-input.value=data.formData[key];
+                    if(
+                        Object.prototype.hasOwnProperty.call(
+                            data.formData,
+                            key
+                        )
+                    ){
 
-setVal(key,input.value);
+                        const value = data.formData[key];
 
+                        input.value =
+                            value === null || value === undefined
+                            ? ""
+                            : String(value);
+
+                        setVal(key,input.value);
+
+                    }
+
+                }
+
+            });
+
+            // STEP 5: RESTORE PHOTO
+            savedPhotoData = photo;
+
+            if(photo){
+                document.getElementById("photoFront").src = photo;
+                document.getElementById("photoSmall").src = photo;
+            }
+            else{
+                document.getElementById("photoFront").removeAttribute("src");
+                document.getElementById("photoSmall").removeAttribute("src");
+            }
+
+            // STEP 6: UPDATE QR
+            updateQR();
+
+            // STEP 7: SUCCESS MESSAGE
+            if(data.photo && !photo){
+
+                alert(
+                    "Data Imported Successfully!\n\n" +
+                    "All text information restored.\n" +
+                    "Photo data was invalid and skipped."
+                );
+
+            }
+            else{
+
+                alert(
+                    "Backup Successfully Imported!\n\n" +
+                    "All information and photo restored successfully."
+                );
+
+            }
+
+        }
+
+        catch(error){
+
+            console.error("Import Error:",error);
+
+            alert(
+                "Invalid Backup File!\n\n" +
+                "Please select a valid EPIC backup JSON file."
+            );
+        }
+        finally{
+            event.target.value = "";
+        }
+    };
+
+    reader.onerror = function(){
+
+        alert("File Reading Failed!");
+
+        event.target.value = "";
+
+    };
+
+    reader.readAsText(file);
 }
 
-}
-
-}
-
-});
-
-
-/* RESTORE PHOTO */
-
-if(data.photo){
-
-savedPhotoData=data.photo;
-
-photoFront.src=data.photo;
-photoSmall.src=data.photo;
-
-}
-
-/* UPDATE QR */
-
-updateQR();
-
-alert("Data Imported Successfully!");
-
-}
-
-catch(error){
-
-alert("Invalid JSON File!");
-
-}
-
-};
-
-reader.readAsText(file);
-
-event.target.value="";
-
-}
 </script>
 
 </body>
