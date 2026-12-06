@@ -154,7 +154,17 @@ top:60px;
 left:15px;
 width:90px;
 }
+.qr{
+    width:90px !important;
+    height:90px !important;
+}
 
+#bigQR{
+    width:230px !important;
+    height:230px !important;
+    margin-left:-60px;
+}
+  
 /* ADDRESS */
 .address{
 position:absolute;
@@ -505,24 +515,77 @@ function setVal(id,val){
 
 
 
+
+/* =========================================
+   FIXED SIZE QR CODE SYSTEM
+========================================= */
+
 function updateQR(){
-let data = `
-EPIC No: ${document.getElementById("epic").innerText}
-Name: ${document.getElementById("nameEn").innerText}
-Father: ${document.getElementById("fatherEn").innerText}
-Gender: ${document.getElementById("gender").innerText}
-DOB: ${document.getElementById("dob").innerText}
-Address: ${document.getElementById("address").innerText}
-Assembly: ${document.getElementById("assemblyEn").innerText}
-Part: ${document.getElementById("partEn").innerText}
-Polling Station: ${document.getElementById("pollingEn").innerText}
-`;
+    const data = JSON.stringify({
+        epic: document.getElementById("epic").innerText,
+        nameBn: document.getElementById("nameBn").innerText,
+        nameEn: document.getElementById("nameEn").innerText,
+        fatherBn: document.getElementById("fatherBn").innerText,
+        fatherEn: document.getElementById("fatherEn").innerText,
+        gender: document.getElementById("gender").innerText,
+        dob: document.getElementById("dob").innerText,
+        age: document.getElementById("age").innerText,
+        address: document.getElementById("address").innerText,
+        serialBn: document.querySelector(
+            'input[oninput="setVal(\'serialBn\',this.value)"]'
+        ).value,
+        serialEn: document.getElementById("serialEn").innerText,
+        assemblyBn: document.getElementById("assemblyBn").innerText,
+        assemblyEn: document.getElementById("assemblyEn").innerText,
+        partBn: document.getElementById("partBn").innerText,
+        partEn: document.getElementById("partEn").innerText,
+        pollingBn: document.getElementById("pollingBn").innerText,
+        pollingEn: document.getElementById("pollingEn").innerText
+    });
+    const optionsSmall = {
+        width: 100,
+        margin: 1,
+        errorCorrectionLevel: "L",
+        color: {
+            dark: "#000000",
+            light: "#FFFFFF"
+        }
+    };
+    const optionsBig = {
+        width: 180,
+        margin: 1,
+        errorCorrectionLevel: "L",
+        color: {
+            dark: "#000000",
+            light: "#FFFFFF"
+        }
+    };
 
-if(data.trim()=="") data="NO DATA";
+    // FIXED SIZE SMALL QR
+    QRCode.toCanvas(
+        document.getElementById("qr"),
+        data,
+        optionsSmall,
+        function(error){
+            if(error){
+                console.error("Small QR Error:",error);
+            }
+        }
+    );
 
-QRCode.toCanvas(document.getElementById("qr"), data, {width:100});
-QRCode.toCanvas(document.getElementById("bigQR"), data, {width:180});
+    // FIXED SIZE BIG QR
+    QRCode.toCanvas(
+        document.getElementById("bigQR"),
+        data,
+        optionsBig,
+        function(error){
+            if(error){
+                console.error("Big QR Error:",error);
+            }
+        }
+    );
 }
+
 
 function loadPhoto(e){
 let file=URL.createObjectURL(e.target.files[0]);
@@ -760,12 +823,18 @@ function importData(event){
             savedPhotoData = photo;
 
             if(photo){
+
                 document.getElementById("photoFront").src = photo;
+
                 document.getElementById("photoSmall").src = photo;
+
             }
             else{
+
                 document.getElementById("photoFront").removeAttribute("src");
+
                 document.getElementById("photoSmall").removeAttribute("src");
+
             }
 
             // STEP 6: UPDATE QR
@@ -800,10 +869,15 @@ function importData(event){
                 "Invalid Backup File!\n\n" +
                 "Please select a valid EPIC backup JSON file."
             );
+
         }
+
         finally{
+
             event.target.value = "";
+
         }
+
     };
 
     reader.onerror = function(){
@@ -815,7 +889,10 @@ function importData(event){
     };
 
     reader.readAsText(file);
+
 }
+
+
 
 </script>
 
