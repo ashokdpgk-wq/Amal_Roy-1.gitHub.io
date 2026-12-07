@@ -171,19 +171,29 @@ body{
     margin-top:80px;
 }
     
- .numberBox{
+.leftContent{
+    padding:20px;
+    position:relative;
+}
+.numberBox{
+    position:absolute;
+    top:785px;
+    left:0;
     width:100%;
     text-align:center;
-    margin-top:55px;
-     line-height:0.5;
+    margin:0;
+    line-height:1;
 }
-
 .topAadhaar{
     font-size:26px;
     font-weight:bold;
     padding-bottom:8px;
 }
-
+.topAadhaar{
+    font-size:26px;
+    font-weight:bold;
+    padding-bottom:8px;
+}
 .middleLine{
     width:85%;
     height:1px;
@@ -198,12 +208,14 @@ body{
 }
 
 .qr{
+    position:absolute;
+    top:560px;
+    right:20px;
     width:130px;
     height:130px;
     border:2px solid #999;
     background:#fff;
-    margin-left:auto;
-    margin-top:67px;
+    margin:0;
     overflow:hidden;
 }
 
@@ -382,56 +394,151 @@ body{
 
 }
 
+/* DEMO DIGITAL SIGNATURE SECTION */
+/* DEMO SIGNATURE POSITION */
+.demo-signature{
+    position:absolute;
+    top:580px;
+    left:25px;
+    width:250px;
+    font-family:Arial,sans-serif;
+    color:#555;
+    font-size:11px;
+    line-height:1.35;
+    z-index:5;
+}
+
+.demo-signature .validity{
+    font-size:11px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.demo-signature .signature-info{
+    position:relative;
+    font-weight:bold;
+}
+
+.demo-signature .demo-check{
+    position:absolute;
+    left:55px;
+    top:-15px;
+    font-size:65px;
+    font-weight:bold;
+    color:#168b36;
+    opacity:.85;
+    transform:rotate(10deg);
+}
+
+.demo-signature .demo-watermark{
+    color:#b00020;
+    font-size:9px;
+    font-weight:bold;
+    margin-top:5px;
+}
+    
+/* DISCLAIMER BOX - LEFT MINI CARD */
+.disclaimer-box{
+    position:absolute;
+   // top:142px;
+    bottom:45px;
+    left:125px;
+    right:10px;
+    width:auto;
+    padding:8px 10px;
+    box-sizing:border-box;
+    border:1.5px solid #a77b7b;
+    background:rgba(255,255,255,0.96);
+    color:#222;
+    z-index:6;
+}
+.disclaimer-bn{
+    font-family:'Noto Sans Bengali',sans-serif;
+    font-size:9px;
+    font-weight:bold;
+    line-height:1.5;
+    margin-bottom:8px;
+}
+.disclaimer-en{
+    font-size:10px;
+    font-weight:bold;
+    line-height:1.5;
+}
+.disclaimer-demo{
+    text-align:center;
+    color:#b00020;
+    font-size:9px;
+    font-weight:bold;
+    margin-top:8px;
+}
 </style>
 </head>
-
 <body>
-
 <!-- LEFT FORM -->
 <div class="form-panel">
-
 <h2>Aadhaar Form</h2>
+<label>Name</label><input type="text" value="Demo User" oninput="setText('name',this.value)">
+<label>Father Name</label><input type="text" value="Example Name" oninput="setText('father',this.value)">
+<label>DOB</label><input type="text" value="02/06/2002" oninput="setText('dob',this.value)">
+<label>Gender</label><input type="text" value="FEMALE" oninput="setText('gender',this.value)">
+<label>Aadhaar Number</label><input type="text" value="1234 5678 9012" oninput="setText('aadhaar',this.value)">
+<label>Enrollment Number</label><input type="text" value="0515/35851/01025" oninput="setText('enroll',this.value)">
+<label>Left Side Address</label><textarea oninput="setLeftAddress(this.value)">Demo Village,Demo District,West Bengal - 735210</textarea>
 
-<label>Name</label>
-<input type="text" value="Demo User" oninput="setText('name',this.value)">
-
-<label>Father Name</label>
-<input type="text" value="Example Name" oninput="setText('father',this.value)">
-
-<label>DOB</label>
-<input type="text" value="02/06/2002" oninput="setText('dob',this.value)">
-
-<label>Gender</label>
-<input type="text" value="FEMALE" oninput="setText('gender',this.value)">
-
-<label>Aadhaar Number</label>
-<input type="text" value="1234 5678 9012" oninput="setText('aadhaar',this.value)">
-
-<label>Enrollment Number</label>
-<input type="text" value="0515/35851/01025" oninput="setText('enroll',this.value)">
-
-<label>Address</label>
-<textarea oninput="setAddress(this.value)">Demo Village, Demo District, West Bengal - 735210</textarea>
-
-<label>Photo Upload</label>
-<input type="file" accept="image/*" onchange="uploadPhoto(event)">
+<label>Right Side Address</label>
+<textarea oninput="setRightAddress(this.value)">Demo Village,Demo District,West Bengal - 735210</textarea>
+<label>Photo Upload</label><input type="file" accept="image/*" onchange="uploadPhoto(event)">
+<hr>
+<h3 style="color:#c62828;">Signature Edit Panel</h3>
+<label>Validity Text</label>
+<input type="text" id="editValidity"
+value="DEMO — Signature Status"
+oninput="updateSignature()" style="display:none;">
+<label>Signature Line 1</label>
+<input type="text" id="editSign1"
+value="Sample digital signature"
+oninput="updateSignature()">
+<label>Signature Line 2</label>
+<input type="text" id="editSign2"
+value="Sample issuing authority"
+oninput="updateSignature()">
+<label>Date</label>
+<input type="text" id="editSignDate"
+value="07/12/2026"
+oninput="updateSignature()">
+<label>Time Zone</label>
+<input type="text" id="editSignTime"
+value="IST"
+oninput="updateSignature()">
+<label>Watermark</label>
+<input type="text" id="editWatermark"
+value="DEMO / SAMPLE — NOT OFFICIAL"
+oninput="updateSignature()" style="display:none;">
+<label>Signature Top Position</label>
+<input type="number" id="signTop"
+value="590"
+oninput="updateSignaturePosition()">
+<label>Signature Left Position</label>
+<input type="number" id="signLeft"
+value="25"
+oninput="updateSignaturePosition()">
+<label>Tick Size</label>
+<input type="number" id="tickSize"
+value="45"
+oninput="updateSignaturePosition()">
+<label>Show Tick Mark</label>
+<input type="checkbox" id="showTick" checked
+onchange="updateSignature()">
 
 <button class="printBtn" onclick="window.print()">Print Card</button>
-
 </div>
 
 <!-- PAGE -->
 <div class="page">
-
 <!-- LEFT -->
 <div class="side">
 
-
-
-
-
 <div class="leftContent">
-
 <div class="enroll">
 Enrollment No:
 <span id="enroll">0515/35851/01025</span>
@@ -448,68 +555,78 @@ West Bengal - 735210
 </span>
 </div>
 
+<div class="demo-signature">
+    <div class="validity" id="showValidity"></div>
+    <div class="signature-info">
+        <span id="showSign1">Sample digital signature</span><br>
+        <span id="showSign2">Sample issuing authority</span><br>
+        Dated: <span id="showSignDate">07/12/2026</span><br>
+        <span id="showSignTime">IST</span>
+        <span class="demo-check" id="showCheck">✓</span>
+    </div>
+    <div class="demo-watermark" id="showWatermark"></div>
+</div>
+    
 <div class="qr" id="leftQr"></div>
-
 <div class="numberBox">
 <div class="topAadhaar" id="aadhaar">
 1234 5678 9012
 </div>
 </div>
-
-
-
 </div>
-
+  
+    
 <div class="miniCard">
-
 <div class="sideDate">
 Download Date: 30/04/2026
 </div>
-
-
-
+    
 <div class="profile">
-
 <img src="https://upload.wikimedia.org/wikipedia/commons/9/99/Sample_User_Icon.png" class="photo" id="profilePhoto">
-
 <div class="profileInfo">
-
 <b id="name2">Demo User</b><br>
 DOB:
 <span id="dob">02/06/2002</span><br>
 Gender:
 <span id="gender">FEMALE</span>
-
 </div>
 </div>
+    
+<!-- DISCLAIMER BOX START -->
+<div class="disclaimer-box">
+    <div class="disclaimer-bn">
+        DEMO: আধার পরিচয়ের প্রমাণ, নাগরিকত্ব
+        বা জন্মতারিখের প্রমাণ নয়। পরিচয়
+        যাচাইয়ের জন্য ব্যবহার করা উচিত।
+    </div>
+    <div class="disclaimer-en">
+        Aadhaar is proof of identity, not of
+        citizenship or date of birth. It should
+        be used with verification.
+    </div>
+    <div class="disclaimer-demo"></div>
+</div>
+<!-- DISCLAIMER BOX END -->
+    
 <div class="bottomNumber" id="aadhaar2">
 1234 5678 9012
 </div>
-
 </div>
-
 </div>
-
+    
 <!-- RIGHT -->
 <div class="side">
-
-<div class="top">
-
-</div>
-
-
-
+    <div class="top">
+    </div>
+   
 
 <div class="footerCard">
-
 <div class="sideDate" style="left:2px;">
 Download Date: 30/04/2026
 </div>
-
 <div class="footerTop">
-
 <div class="footerAddress">
-<span id="name3">Demo User</span><br>
+C/O: <span id="father3">Example Name</span><br>
 <span id="address2">
 Demo Village,<br>
 Demo District,<br>
@@ -518,94 +635,109 @@ West Bengal - 735210
 </div>
 
 <div class="footerQr" id="rightQr"></div>
-
 </div>
 
 <div class="footerBottom" id="aadhaar3">
 1234 5678 9012
 </div>
-
 </div>
-
 </div>
-
 </div>
 
 <script>
-
 function setText(id,value){
-
 document.getElementById(id).innerText=value;
-
 if(id==="name"){
 document.getElementById("name2").innerText=value;
 document.getElementById("name3").innerText=value;
 }
-
+if(id==="father"){
+    document.getElementById("father3").innerText=value;
+}
 if(id==="aadhaar"){
 document.getElementById("aadhaar2").innerText=value;
 document.getElementById("aadhaar3").innerText=value;
 }
-
 generateQR();
 }
 
-function setAddress(value){
-
-document.getElementById("address").innerHTML=value.replace(/\n/g,"<br>");
-document.getElementById("address2").innerHTML=value.replace(/\n/g,"<br>");
-
-generateQR();
+// LEFT ADDRESS EDIT
+function setLeftAddress(value){
+    document.getElementById("address").innerHTML =
+    value.replace(/\n/g,"<br>");
+}
+// RIGHT ADDRESS EDIT
+function setRightAddress(value){
+    document.getElementById("address2").innerHTML =
+    value.replace(/\n/g,"<br>");
 }
 
 function uploadPhoto(event){
-
 const file=event.target.files[0];
-
 if(file){
-
 const reader=new FileReader();
-
 reader.onload=function(e){
-
 document.getElementById("profilePhoto").src=e.target.result;
-
 }
-
 reader.readAsDataURL(file);
-
 }
-
 }
 
 function generateQR(){
-
 document.getElementById("leftQr").innerHTML="";
 document.getElementById("rightQr").innerHTML="";
-
 const data=
 `Name: ${document.getElementById("name").innerText}
 Father: ${document.getElementById("father").innerText}
 DOB: ${document.getElementById("dob").innerText}
 Gender: ${document.getElementById("gender").innerText}
 Aadhaar: ${document.getElementById("aadhaar").innerText}`;
-
 new QRCode(document.getElementById("leftQr"),{
 text:data,
 width:170,
 height:170
 });
-
 new QRCode(document.getElementById("rightQr"),{
 text:data,
 width:180,
 height:180
 });
-
 }
-
 window.onload=generateQR;
 
+function updateDemoDate(){
+    const now = new Date();
+    const date = now.toLocaleDateString('en-GB');
+    document.getElementById("demoDate").innerText = date;
+}
+updateDemoDate();
+    
+    
+// SIGNATURE TEXT EDIT
+function updateSignature(){
+    document.getElementById("showSign1").innerText =
+    document.getElementById("editSign1").value;
+    document.getElementById("showSign2").innerText =
+    document.getElementById("editSign2").value;
+    document.getElementById("showSignDate").innerText =
+    document.getElementById("editSignDate").value;
+    document.getElementById("showSignTime").innerText =
+    document.getElementById("editSignTime").value;
+    document.getElementById("showCheck").style.display =
+    document.getElementById("showTick").checked
+    ? "block" : "none";
+}
+// SIGNATURE POSITION EDIT
+function updateSignaturePosition(){
+    const signature = document.querySelector(".demo-signature");
+    signature.style.top =
+    document.getElementById("signTop").value + "px";
+    signature.style.left =
+    document.getElementById("signLeft").value + "px";
+    document.querySelector(".demo-check").style.fontSize =
+    document.getElementById("tickSize").value + "px";
+}
+    
 </script>
 
 </body>
