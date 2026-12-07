@@ -194,11 +194,11 @@ margin:10px 0 25px 0;
 margin-top:30px;
 display:flex;
 gap:40px;
-}
+} 
 
 /* LEFT */
 .lowerLeft{
-width:35%;
+width:65%;
 text-align:center;
 }
 
@@ -234,7 +234,7 @@ font-weight:bold;
 }
 
 .value{
-width:45%;
+width:55%;
 }
 
 /* NOTE BOX */
@@ -247,7 +247,6 @@ background:#fff;
 }
 
 /* ================= PRINT FIX ================= */
-
 @page{
 size:A4;
 margin:5mm;
@@ -273,13 +272,12 @@ left:0;
 width:210mm;
 min-height:297mm;
 }
-
 .card{
 background-size:100% 100% !important;
 box-shadow:none;
 }
-
 }
+   
 </style>
 </head>
 
@@ -287,44 +285,31 @@ box-shadow:none;
 
 <!-- FORM -->
 <div class="form">
-
 <input placeholder="নাম (বাংলা)" oninput="setVal('nameBn',this.value)">
 <input placeholder="Name (English)" oninput="setVal('nameEn',this.value)">
-
 <input value="পিতার নাম/ স্বামীর নাম" oninput="setVal('fatherBn0',this.value)">
   <input placeholder="পিতার / স্বামীর নাম" oninput="setVal('fatherBn',this.value)">
 <input value="Father's Name / Husband's Name" oninput="setVal('fatherEn0',this.value)">
   <input placeholder="Father's / Husband's Name" oninput="setVal('fatherEn',this.value)">
-
 <input placeholder="লিঙ্গ / Gender" oninput="setVal('gender',this.value)">
 <input placeholder="DOB" oninput="setVal('dob',this.value)">
 <input placeholder="Age" oninput="setVal('age',this.value)">
-
 <textarea placeholder="ঠিকানা / Address" oninput="setVal('address',this.value)"></textarea>
 <textarea placeholder="নির্বাচনী তথ্য" oninput="setVal('Elec-1',this.value)"></textarea>
-
 <input placeholder="EPIC No" oninput="setVal('epic',this.value)">
-
 <br><br>
-
 <input placeholder="ক্রমিক নং (বাংলা)" oninput="setVal('serialBn',this.value)">
 <input placeholder="Serial No (English)" oninput="setVal('serialEn',this.value)">
-
 <input placeholder="বিধানসভা (বাংলা)" oninput="setVal('assemblyBn',this.value)">
 <input placeholder="Assembly (English)" oninput="setVal('assemblyEn',this.value)">
-
 <input placeholder="পার্ট নং ও নাম (বাংলা)" oninput="setVal('partBn',this.value)">
 <input placeholder="Part No & Name (English)" oninput="setVal('partEn',this.value)">
-
 <input placeholder="ভোটকেন্দ্র (বাংলা)" oninput="setVal('pollingBn',this.value)">
 <input placeholder="Polling Station (English)" oninput="setVal('pollingEn',this.value)">
-
 <input placeholder="ডাউনলোড তারিখ" oninput="setVal('downDate',this.value)">
-
 <br><br>
 <input type="file" onchange="loadPhoto(event)">
 <button onclick="printPage()">Print</button>
-  
   <button onclick="exportData()">Export Data</button>
 <button onclick="document.getElementById('importFile').click()">
 Import Data
@@ -347,7 +332,6 @@ onchange="importData(event)">
 <!-- FRONT -->
 <div class="card front">
 <div class="epic" id="epic"></div>
-
 <img id="photoFront" class="photoFront">
 <img id="photoSmall" class="photoSmall">
 
@@ -360,7 +344,6 @@ Name: <span id="nameEn"></span><br>
 জম্ম তারিখ / বয়স: <span id="age"></span><br>
 Date of Birth / Age: <span id="dob"></span>
 </div>
-
 <div class="footer">e-Electors Photo Identity Card</div>
 </div>
 
@@ -436,9 +419,7 @@ Dwonload Date-: 10-12-2024</div>
 <div class="label">Polling Station Address :</div>
 <div class="value" id="pollingEn"></div>
 </div>
-
 </div>
-
 </div>
 
 <div class="noteBox">
@@ -460,15 +441,12 @@ Dwonload Date-: 10-12-2024</div>
 <li>This is electronically generated docuent.</li>
 </ol>
 </div>
-
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.0/qrcode.min.js"></script>
-
 <script>
 const PASSWORD="1234";
 let printCount=Number(localStorage.getItem("printCount")||0);
-
 function lockSystem(msg){
 document.body.innerHTML="<h1 style='text-align:center;color:red'>"+msg+"</h1>";
 }
@@ -492,7 +470,6 @@ askPassword();
 setTimeout(updateQR,300);
 }
 
-
 function setVal(id,val){
     const element = document.getElementById(id);
     // Display element না থাকলেও Import বন্ধ হবে না
@@ -512,14 +489,9 @@ function setVal(id,val){
     setTimeout(updateQR,100);
 }
 
-
-
-
-
 /* =========================================
    FIXED SIZE QR CODE SYSTEM
 ========================================= */
-
 function updateQR(){
     const data = JSON.stringify({
         epic: document.getElementById("epic").innerText,
@@ -560,7 +532,6 @@ function updateQR(){
             light: "#FFFFFF"
         }
     };
-
     // FIXED SIZE SMALL QR
     QRCode.toCanvas(
         document.getElementById("qr"),
@@ -572,7 +543,6 @@ function updateQR(){
             }
         }
     );
-
     // FIXED SIZE BIG QR
     QRCode.toCanvas(
         document.getElementById("bigQR"),
@@ -604,161 +574,100 @@ window.print();
 }
   
 /* ================= EXPORT IMPORT SYSTEM ================= */
-
 /* =========================================
    SECURE BACKUP EXPORT / IMPORT SYSTEM
 ========================================= */
-
 let savedPhotoData = "";
-
 /* PHOTO LOAD */
-
 function loadPhoto(event){
-
     const file = event.target.files[0];
-
     if(!file) return;
-
     if(!file.type.startsWith("image/")){
         alert("Please select a valid image!");
         return;
     }
-
     const reader = new FileReader();
-
     reader.onload = function(){
-
         savedPhotoData = reader.result;
-
         document.getElementById("photoFront").src = savedPhotoData;
         document.getElementById("photoSmall").src = savedPhotoData;
-
     };
 
     reader.onerror = function(){
         alert("Photo loading failed!");
     };
-
     reader.readAsDataURL(file);
 }
 
 
 /* EXPORT ALL DATA */
-
 function exportData(){
-
     try{
-
         const formData = {};
-
         const inputs = document.querySelectorAll(
             ".form input[oninput], .form textarea[oninput]"
         );
-
         inputs.forEach(input=>{
-
             const match = input.getAttribute("oninput").match(
                 /setVal\(\s*['"]([^'"]+)['"]/
             );
-
             if(match){
-
                 const key = match[1];
-
                 formData[key] = input.value;
-
             }
-
         });
 
 
         /* PHOTO DATA */
-
         const backupData = {
-
             backupVersion: "2.0",
-
             application: "EPIC Secure System",
-
             exportDate: new Date().toISOString(),
-
             formData: formData,
-
             photo: savedPhotoData || ""
-
         };
 
 
         /* CREATE JSON FILE */
-
         const json = JSON.stringify(
             backupData,
             null,
             2
         );
-
         const blob = new Blob(
             [json],
             {type:"application/json;charset=utf-8"}
         );
-
         const url = URL.createObjectURL(blob);
-
         const a = document.createElement("a");
-
         a.href = url;
-
         a.download = "EPIC_Backup.json";
-
         document.body.appendChild(a);
-
         a.click();
-
         document.body.removeChild(a);
-
         /* DELAY REVOKE */
-
         setTimeout(()=>{
-
             URL.revokeObjectURL(url);
-
         },2000);
-
         alert("Backup Successfully Downloaded!");
-
     }
-
     catch(error){
-
         console.error(error);
-
         alert("Backup Export Failed!");
-
     }
-
 }
-
-
 
 /* =========================================
    FIXED SECURE IMPORT SYSTEM
 ========================================= */
-
 function importData(event){
-
     const file = event.target.files[0];
-
     if(!file) return;
-
     const reader = new FileReader();
-
     reader.onload = function(e){
-
         try{
-
             // STEP 1: READ JSON
             const data = JSON.parse(e.target.result);
-
             // STEP 2: VALIDATE BACKUP
             if(
                 !data ||
@@ -769,130 +678,85 @@ function importData(event){
             ){
                 throw new Error("Invalid Backup Structure");
             }
-
             // STEP 3: VALIDATE PHOTO SEPARATELY
             let photo = "";
-
             if(
                 typeof data.photo === "string" &&
                 data.photo.startsWith("data:image/")
             ){
                 photo = data.photo;
             }
-
             // STEP 4: RESTORE FORM DATA
             const inputs = document.querySelectorAll(
                 ".form input[oninput], .form textarea[oninput]"
             );
-
             inputs.forEach(input=>{
-
                 const handler = input.getAttribute("oninput");
-
                 const match = handler && handler.match(
                     /setVal\(\s*['"]([^'"]+)['"]/
                 );
-
                 if(match){
-
                     const key = match[1];
-
                     if(
                         Object.prototype.hasOwnProperty.call(
                             data.formData,
                             key
                         )
                     ){
-
                         const value = data.formData[key];
-
                         input.value =
                             value === null || value === undefined
                             ? ""
                             : String(value);
-
                         setVal(key,input.value);
-
                     }
-
                 }
-
             });
 
             // STEP 5: RESTORE PHOTO
             savedPhotoData = photo;
-
             if(photo){
-
                 document.getElementById("photoFront").src = photo;
-
                 document.getElementById("photoSmall").src = photo;
-
             }
             else{
-
                 document.getElementById("photoFront").removeAttribute("src");
-
                 document.getElementById("photoSmall").removeAttribute("src");
-
             }
-
             // STEP 6: UPDATE QR
             updateQR();
-
             // STEP 7: SUCCESS MESSAGE
             if(data.photo && !photo){
-
                 alert(
                     "Data Imported Successfully!\n\n" +
                     "All text information restored.\n" +
                     "Photo data was invalid and skipped."
                 );
-
             }
             else{
-
                 alert(
                     "Backup Successfully Imported!\n\n" +
                     "All information and photo restored successfully."
                 );
-
             }
-
         }
-
         catch(error){
-
             console.error("Import Error:",error);
-
             alert(
                 "Invalid Backup File!\n\n" +
                 "Please select a valid EPIC backup JSON file."
             );
-
         }
-
         finally{
-
             event.target.value = "";
-
         }
-
     };
-
     reader.onerror = function(){
-
         alert("File Reading Failed!");
-
         event.target.value = "";
-
     };
-
     reader.readAsText(file);
-
 }
-
-
 
 </script>
 
