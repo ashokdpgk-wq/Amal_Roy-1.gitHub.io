@@ -252,7 +252,7 @@ background:#fff;
 
 @page{
     size:A4;
-    margin:5mm;
+    margin:4mm;
 }
 
 @media print{
@@ -282,13 +282,16 @@ background:#fff;
     .topSection{
         width:100% !important;
         padding:10px !important;
+        box-sizing:border-box;
+        width:100%;
+        border:2px dotted #999 !important;
         overflow:hidden;
     }
 
     .row{
         display:grid !important;
         grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
-        gap:8px !important;
+        gap:6px !important;
     }
 
     .card{
