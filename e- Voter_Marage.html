@@ -246,36 +246,62 @@ font-size:13px;
 background:#fff;
 }
 
-/* ================= PRINT FIX ================= */
+/* =====================================
+   A4 PRINT FIX
+   ===================================== */
+
 @page{
-size:A4;
-margin:5mm;
+    size:A4;
+    margin:5mm;
 }
 
 @media print{
 
-body{
--webkit-print-color-adjust:exact;
-print-color-adjust:exact;
-margin:0;
-padding:0;
-}
+    html,body{
+        margin:0 !important;
+        padding:0 !important;
+        width:100%;
+        -webkit-print-color-adjust:exact;
+        print-color-adjust:exact;
+    }
 
-.form{
-display:none;
-}
+    .form{
+        display:none !important;
+    }
 
-#printArea{
-position:absolute;
-top:0;
-left:0;
-width:210mm;
-min-height:297mm;
-}
-.card{
-background-size:100% 100% !important;
-box-shadow:none;
-}
+    #printArea{
+        position:relative !important;
+        top:auto !important;
+        left:auto !important;
+        width:200mm !important;
+        min-height:0 !important;
+        margin:0 auto !important;
+        padding:0 !important;
+    }
+
+    .topSection{
+        width:100% !important;
+        padding:10px !important;
+        overflow:hidden;
+    }
+
+    .row{
+        display:grid !important;
+        grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+        gap:8px !important;
+    }
+
+    .card{
+        width:100% !important;
+        height:60mm !important;
+        min-height:60mm !important;
+        max-height:60mm !important;
+        overflow:hidden !important;
+    }
+
+    .topSection::after{
+        left:50%;
+    }
 }
    
 </style>
